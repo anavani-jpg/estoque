@@ -1,4 +1,262 @@
-body {
-    background-color: rgb(171, 192, 210)
+:root {
+    --creme: #F4F1EA;
+    --azul-fundo: #d3e0ec;
+    --azul-escuro: #0B1F3B;
+    --azul-hover: #16345E;
+    --azul-suave: #DCE7F2;
+    --azul-cinza: #8FA5BC;
+    --texto-suave: #3A4F6B;
+    --borda: #C8D6E5;
+}
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--azul-fundo);
+    color: var(--azul-escuro);
+    font-family: Arial, sans-serif;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+/* MENU */
+nav {
+    max-width: 1250px;
+    margin: 0 auto 35px;
+    padding: 16px 28px;
+    background-color: var(--azul-escuro);
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    box-shadow: 0 6px 18px rgba(11, 31, 59, 0.14);
+}
+
+nav a {
+    color: var(--creme);
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+nav a:hover {
+    color: var(--azul-fundo);
+}
+
+nav span {
+    color: var(--creme);
+    font-size: 14px;
+}
+
+nav form {
+    margin-left: auto;
+}
+
+nav button {
+    background-color: var(--creme);
+    color: var(--azul-escuro);
+    font-family: Georgia, serif;
+}
+
+nav button:hover {
+    background-color: var(--azul-suave);
+}
+
+/* CONTEUDO */
+main {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--creme);
+    border-radius: 30px;
+    box-shadow: 0 10px 28px rgba(11, 31, 59, 0.10);
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--texto-suave);
+    margin-bottom: 30px;
+}
+
+p {
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+.aviso {
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+    background-color: var(--azul-suave);
+    border-left: 4px solid var(--azul-escuro);
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-top: 25px;
+}
+
+th {
+    background-color: var(--azul-escuro);
+    color: var(--creme);
+    padding: 18px 20px;
+    text-align: left;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+td {
+    padding: 20px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 15px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background-color: var(--azul-suave);
+}
+
+.baixo {
+    background-color: #CEDCEE;
+    font-weight: bold;
+}
+
+/* ACOES E BOTOES */
+.acoes a {
+    display: inline-block;
+    padding: 9px 16px;
+    margin: 3px;
+    border-radius: 20px;
+    background-color: var(--azul-fundo);
+    color: var(--azul-escuro);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.acoes a:hover {
+    background-color: var(--azul-escuro);
+    color: var(--creme);
+}
+
+.acoes form {
+    display: inline;
+}
+
+button {
+    border: none;
+    background-color: var(--azul-escuro);
+    color: var(--creme);
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    background-color: var(--azul-hover);
+}
+
+button.perigo {
+    background-color: var(--azul-escuro);
+    color: var(--creme);
+}
+
+button.perigo:hover {
+    background-color: var(--azul-cinza);
+    color: var(--azul-escuro);
+    transform: translateY(-2px);
+}
+
+/* CELULAR */
+@media (max-width: 750px) {
+    body {
+        padding: 15px;
+    }
+
+    nav {
+        padding: 18px 20px;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-radius: 25px;
+    }
+
+    nav form {
+        margin-left: 0;
+    }
+
+    main {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+/* TODAS AS LINHAS DOS PRODUTOS EM CREME */
+tr,
+tr:hover,
+.baixo {
+    background-color: var(--creme);
+    font-weight: normal;
+}
+
+/* LINHAS EM CREME E AZUL BEM SUAVE AO PASSAR O MOUSE */
+tr,
+.baixo {
+    background-color: var(--creme);
+    font-weight: normal;
+}
+
+tr:hover {
+    background-color: var(--azul-suave); /* #DCE7F2 - azul bem suave */
+    transition: background-color 0.2s ease;
+}
+
+.marca-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.marca-menu img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
 }

@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/estoque/style.css">
     <title><?= e($titulo) ?> - Controle de Estoque</title>
-    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <?php if (!empty($_SESSION['usuario_id'])): ?>
-    <nav>
+    <body>
+<?php if (!empty($_SESSION['usuario_id'])): ?>
+   <nav>
+        <a href="index.php" class="marca-menu">
+            <img src="/estoque/bcdfd44f685737a3126b24f4e35805d5.jpg" alt="Nome do Site">
+            <span>Nome do Site</span>
+        </a>
+
         <a href="index.php">Produtos</a>
         <a href="produto.php">Novo produto</a>
         <a href="historico.php">Histórico</a>
@@ -20,6 +27,9 @@
     </nav>
 <?php endif; ?>
 <main>
+<?php endif; ?>
+<main>
+
     <h1><?= e($titulo) ?></h1>
 
     <?php if (isset($_SESSION['mensagem'])): ?>
