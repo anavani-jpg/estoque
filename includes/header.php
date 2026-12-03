@@ -5,26 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/estoque/style.css">
     <title><?= e($titulo) ?> - Controle de Estoque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <?php if (!empty($_SESSION['usuario_id'])): ?>
     <body>
 <?php if (!empty($_SESSION['usuario_id'])): ?>
    <nav>
-        <a href="index.php" class="marca-menu">
-            <img src="/estoque/bcdfd44f685737a3126b24f4e35805d5.jpg" alt="Nome do Site">
-            <span>Nome do Site</span>
-        </a>
+    <a href="index.php" class="marca-menu">
+        <img src="/estoque/bcdfd44f685737a3126b24f4e35805d5.jpg" alt="Logo do site">
+    </a>
 
-        <a href="index.php">Produtos</a>
-        <a href="produto.php">Novo produto</a>
-        <a href="historico.php">Histórico</a>
-        <form method="post" action="logout.php">
-            <?= campo_csrf() ?>
-            <span><?= e($_SESSION['usuario']) ?></span>
-            <button type="submit">Sair</button>
-        </form>
-    </nav>
+    <a href="index.php">Produtos</a>
+    <a href="produto.php">Novo produto</a>
+    <a href="historico.php">Histórico</a>
+
+    <form method="post" action="logout.php">
+        <?= campo_csrf() ?>
+        <span><?= e($_SESSION['usuario']) ?></span>
+        <button type="submit">Sair</button>
+    </form>
+</nav>
 <?php endif; ?>
 <main>
 <?php endif; ?>
